@@ -20,6 +20,7 @@ AR_NORMALIZATION_MAP = {
 }
 
 PUNCTUATION_PATTERN = re.compile(r"[\u0600-\u0605\u061B\u061F\u066A-\u066D\u06D4\-\.,\/\\!\?\(\)\[\]\{\}\|\+\=\*_\^%$#@~`:;\"']")
+DIGITS_PATTERN = re.compile(r"[0-9\u0660-\u0669]+")
 WHITESPACE_PATTERN = re.compile(r"\s+")
 
 
@@ -32,6 +33,7 @@ def normalize_arabic(text: str) -> str:
 	for src, tgt in AR_NORMALIZATION_MAP.items():
 		text = text.replace(src, tgt)
 	text = PUNCTUATION_PATTERN.sub(" ", text)
+	text = DIGITS_PATTERN.sub(" ", text)
 	text = WHITESPACE_PATTERN.sub(" ", text)
 	return text.strip()
 
@@ -39,7 +41,11 @@ def normalize_arabic(text: str) -> str:
 def normalize_english(text: str) -> str:
 	if not isinstance(text, str):
 		return ""
-	return re.sub(r"\s+", " ", text.strip().lower())
+	text = re.sub(r"\s+", " ", text.strip().lower())
+	text = re.sub(r"[0-9]+", " ", text)
+	text = re.sub(r"[^a-z\s]", " ", text)
+	text = WHITESPACE_PATTERN.sub(" ", text)
+	return text.strip()
 
 
 def detect_encoding(path: str) -> Optional[str]:
