@@ -34,3 +34,46 @@ This produces rule-only, quantum-only, and hybrid reports using weak labels deri
 ## Notes
 - The VQC uses TF-IDF + TruncatedSVD to a small latent space, then angle encoding into a PennyLane circuit with variational layers. It trains on non-ambiguous rule-labeled data and predicts ambiguous/conflict rows.
 - If insufficient data exists to train the quantum model, the script falls back to a classical LogisticRegression.
+
+## AI Slide Generator (HTML -> PPTX)
+
+This tool asks for a prompt and slide count, uses the AI Refinery model to draft slide
+content, renders HTML slides with a light earth brown theme, and converts them into a
+16:9 PPTX using python-pptx.
+
+### Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+Set AI Refinery credentials (required to use the model):
+
+```bash
+export AI_REFINERY_API_URL="https://your-ai-refinery-endpoint"
+export AI_REFINERY_API_KEY="your-api-key"
+export AI_REFINERY_MODEL="ai-refinery"
+export AI_REFINERY_API_MODE="chat"  # or "completion" if your endpoint expects prompts
+```
+
+### Run
+
+```bash
+python slide_generator.py --prompt "Your topic here" --slides 6
+```
+
+Interactive mode (prompts for input and slide count):
+
+```bash
+python slide_generator.py
+```
+
+Fallback mode without AI Refinery:
+
+```bash
+python slide_generator.py --no-ai --prompt "Your topic here" --slides 6
+```
+
+Outputs (default):
+- `output/slides/slides.html`
+- `output/slides/slides.pptx`
